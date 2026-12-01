@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Anchor Clinic（アンカークリニック）｜開業準備中</title>
+  <meta name="description" content="Anchor Clinic（アンカークリニック）は、2027年3月1日に沖縄県北谷町で開業予定の心療内科です。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand-en">Anchor Clinic</p>
+    <p class="brand-ja">アンカークリニック</p>
+    <span class="status-badge" data-field="status">開業準備中</span>
+  </div>
+</header>
+
+<figure class="hero">
+  <img src="images/exterior-reception.jpg" alt="アンカークリニックのイメージ図（外観と受付）">
+  <figcaption>イメージ図です。実際の外観・内装とは異なる場合があります。</figcaption>
+</figure>
+
+<main class="wrap">
+
+  <section>
+    <h2>開業のご案内</h2>
+    <p>アンカークリニックは、2027年3月1日に開業を予定しています。開業に向けて準備を進めております。</p>
+    <dl class="info">
+      <dt>開業予定日</dt>
+      <dd data-field="openingDate">2027年3月1日</dd>
+      <dt>診療内容</dt>
+      <dd data-field="departments">心療内科</dd>
+      <dt>診療時間</dt>
+      <dd data-field="hours">準備中</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>所在地</h2>
+    <dl class="info">
+      <dt>住所</dt>
+      <dd data-field="address">沖縄県北谷町伊平2-1-10（すこやかの森 ヴィラ北谷 1階）</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>連絡先</h2>
+    <dl class="info">
+      <dt>電話番号</dt>
+      <dd data-field="phone">準備中</dd>
+      <dt>FAX番号</dt>
+      <dd data-field="fax">準備中</dd>
+      <dt>ホームページ</dt>
+      <dd data-field="website">準備中</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>お知らせ</h2>
+    <ul class="updates">
+      <li>
+        <time datetime="2026-11-30">2026年11月30日</time>
+        開業準備ページを公開しました。
+      </li>
+    </ul>
+  </section>
+
+  <p class="notice">現在、診療の予約・受付は行っておりません。</p>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>最終更新：<span data-field="lastUpdated">2026年11月30日</span></p>
+    <p>&copy; Anchor Clinic</p>
+  </div>
+</footer>
+
+<script>
+  // 基本情報は info.json の値で表示を差し替えます（更新は info.json のみ）。
+  // 読み込みに失敗した場合は、HTML内の初期値がそのまま表示されます。
+  fetch('info.json', { cache: 'no-cache' })
+    .then(function (res) { return res.json(); })
+    .then(function (info) {
+      var map = {
+        status: info.status,
+        openingDate: info.openingDate,
+        departments: (info.departments || []).join('・'),
+        hours: info.hours,
+        address: info.address,
+        phone: info.phone,
+        fax: info.fax,
+        website: info.website,
+        lastUpdated: info.lastUpdated
+      };
+      Object.keys(map).forEach(function (key) {
+        var el = document.querySelector('[data-field="' + key + '"]');
+        if (el && map[key]) { el.textContent = map[key]; }
+      });
+    })
+    .catch(function () { /* 初期値のまま表示 */ });
+</script>
+
+</body>
+</html>

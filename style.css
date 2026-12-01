@@ -1,0 +1,255 @@
+/* Anchor Clinic 開業準備ページ
+   外部リソースは使わない（フォント・CDN・地図など）。
+   スマホ（約390px）は1列、PC（900px以上）は2列。 */
+
+:root {
+  --navy: #1f3a4d;
+  --navy-deep: #162b39;
+  --teal: #2f7f80;
+  --teal-soft: #e6f0ef;
+  --wood: #8a5a3c;
+  --bg: #f6f4ef;
+  --card: #ffffff;
+  --text: #2b2b2b;
+  --muted: #6b6b6b;
+  --line: #e4dfd5;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(31, 58, 77, 0.06), 0 6px 20px rgba(31, 58, 77, 0.06);
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+  letter-spacing: 0.02em;
+}
+
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ヘッダー */
+header.site-header {
+  background: linear-gradient(160deg, var(--navy) 0%, var(--navy-deep) 100%);
+  color: #fff;
+  padding: 40px 0 34px;
+  text-align: center;
+  position: relative;
+}
+
+header.site-header::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -1px;
+  transform: translateX(-50%);
+  width: 56px;
+  height: 3px;
+  background: var(--wood);
+  border-radius: 2px;
+}
+
+.site-header .brand-en {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+}
+
+.site-header .brand-ja {
+  margin: 6px 0 16px;
+  font-size: 15px;
+  letter-spacing: 0.3em;
+  opacity: 0.85;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 5px 16px;
+  border-radius: 999px;
+  background: var(--wood);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+/* 画像（イメージ図） */
+figure.hero {
+  margin: 0;
+  background: #ddd8cc;
+}
+
+figure.hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 520px;
+  object-fit: cover;
+}
+
+figure.hero figcaption {
+  padding: 10px 20px;
+  font-size: 12.5px;
+  color: var(--muted);
+  text-align: center;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+}
+
+/* 本文 */
+main {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+main section {
+  background: var(--card);
+  margin: 20px 0;
+  padding: 26px 26px 24px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+main h2 {
+  margin: 0 0 16px;
+  font-size: 18px;
+  color: var(--navy);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+main h2::before {
+  content: "";
+  width: 6px;
+  height: 18px;
+  border-radius: 3px;
+  background: var(--teal);
+  flex: 0 0 auto;
+}
+
+main p { margin: 0 0 12px; }
+
+/* 項目（開業日・住所・連絡先など） */
+dl.info {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+dl.info dt {
+  font-size: 12.5px;
+  color: var(--teal);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding-top: 12px;
+}
+
+dl.info dt:first-child { padding-top: 0; }
+
+dl.info dd {
+  margin: 2px 0 0;
+  font-size: 17px;
+  font-weight: 500;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+dl.info dd:last-child { border-bottom: none; padding-bottom: 0; }
+
+/* お知らせ */
+ul.updates {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+ul.updates li {
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+ul.updates li:last-child { border-bottom: none; padding-bottom: 0; }
+
+ul.updates time {
+  display: inline-block;
+  font-size: 12.5px;
+  color: var(--teal);
+  font-weight: 600;
+  background: var(--teal-soft);
+  padding: 2px 10px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+
+/* 注意書き */
+.notice {
+  margin: 20px 0 8px;
+  padding: 14px 18px;
+  font-size: 14px;
+  color: var(--muted);
+  background: transparent;
+  border: 1px dashed #cfc7b8;
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+/* フッター */
+footer.site-footer {
+  text-align: center;
+  padding: 26px 0 44px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+footer.site-footer p { margin: 2px 0; }
+
+/* PC：本文を2列 */
+@media (min-width: 720px) {
+  main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 20px;
+    align-items: start;
+  }
+
+  main section { margin: 20px 0 0; }
+
+  /* 「開業のご案内」は全幅 */
+  main section:first-of-type { grid-column: 1 / -1; }
+
+  /* 注意書きは全幅 */
+  .notice { grid-column: 1 / -1; }
+
+  dl.info {
+    grid-template-columns: 130px 1fr;
+    gap: 0 20px;
+  }
+
+  dl.info dt {
+    padding-top: 12px;
+    align-self: start;
+  }
+
+  dl.info dt:first-child { padding-top: 0; }
+
+  dl.info dd {
+    padding-bottom: 12px;
+    margin-top: 0;
+  }
+
+  dl.info dd:last-child { padding-bottom: 0; }
+  dl.info dd:not(:last-child) { border-bottom: 1px solid var(--line); }
+  dl.info dt:not(:first-child) { border-top: none; }
+}
