@@ -1,107 +1,463 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex">
-  <title>Anchor Clinic（アンカークリニック）｜開業準備中</title>
-  <meta name="description" content="Anchor Clinic（アンカークリニック）は、2027年3月1日に沖縄県北谷町で開業予定の心療内科です。">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anchor Clinic 開業準備のお知らせ</title>
+<style>
+  :root{
+    --main:#0f6e6e; --main-dark:#0a4f4f; --main-soft:#e3f2f1;
+    --accent:#f29f4c; --accent-soft:#fff3e6;
+    --ink:#1f2d2d; --sub:#5b6b6b; --line:#d9e4e4; --bg:#f5f9f9; --white:#ffffff;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;
+    font-size:16px; line-height:1.8;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding:0 18px}
+  section{margin:28px 0}
+  h2{
+    font-size:1.25rem; margin:0 0 14px; color:var(--main-dark);
+    display:flex; align-items:center; gap:10px;
+  }
+  h2::before{
+    content:""; width:6px; height:22px; border-radius:3px; background:var(--accent); flex:none;
+  }
+  .card{background:var(--white); border-radius:var(--radius); padding:22px; box-shadow:0 2px 10px rgba(15,110,110,.08)}
+
+  /* ヘッダー */
+  header{
+    background:linear-gradient(135deg,var(--main) 0%,var(--main-dark) 100%);
+    color:#fff; padding:34px 0 80px; position:relative; overflow:hidden;
+  }
+  header::after{ /* 装飾の波 */
+    content:""; position:absolute; left:0; right:0; bottom:-1px; height:48px;
+    background:var(--bg);
+    clip-path:ellipse(70% 100% at 50% 100%);
+  }
+  .brand{font-size:.85rem; letter-spacing:.12em; opacity:.85}
+  header h1{font-size:1.9rem; margin:8px 0 6px; line-height:1.35}
+  .badge{
+    display:inline-block; background:var(--accent); color:#3b2300;
+    font-weight:700; font-size:.85rem; padding:4px 14px; border-radius:999px; margin-top:6px;
+  }
+  .lead{margin:14px 0 0; opacity:.95}
+  .updated{font-size:.82rem; opacity:.8; margin-top:10px}
+
+  /* ヘッダー直下のカード（重なり） */
+  .hero{margin-top:-60px; position:relative; z-index:1}
+  .hero-grid{display:grid; grid-template-columns:1fr; gap:14px}
+  .big-date{
+    display:flex; align-items:center; gap:16px; padding:18px 20px;
+    background:var(--white); border-radius:var(--radius);
+    box-shadow:0 6px 20px rgba(15,110,110,.15);
+  }
+  .calendar{
+    flex:none; width:74px; text-align:center; border-radius:12px; overflow:hidden;
+    border:1px solid var(--line);
+  }
+  .calendar .m{background:var(--accent); color:#fff; font-size:.8rem; font-weight:700; padding:2px 0}
+  .calendar .d{font-size:1.9rem; font-weight:800; color:var(--main-dark); padding:4px 0 6px; line-height:1.1}
+  .big-date .label{font-size:.85rem; color:var(--sub)}
+  .big-date .value{font-size:1.08rem; font-weight:700; color:var(--main-dark); line-height:1.5}
+
+  .notice{
+    background:var(--accent-soft); border:1px solid #f8d2a6; border-radius:var(--radius);
+    padding:16px 18px; display:flex; gap:12px; align-items:flex-start;
+  }
+  .notice .ic{flex:none; width:30px; height:30px; border-radius:50%; background:var(--accent); color:#fff; display:grid; place-items:center; font-weight:800}
+  .notice p{margin:0}
+  .notice strong{color:#8a4b00}
+
+  /* タイムライン */
+  .timeline{list-style:none; margin:0; padding:0; position:relative}
+  .timeline::before{
+    content:""; position:absolute; left:17px; top:12px; bottom:12px; width:3px;
+    background:linear-gradient(var(--main),var(--line));
+    border-radius:2px;
+  }
+  .timeline li{position:relative; padding:0 0 18px 56px}
+  .timeline li:last-child{padding-bottom:0}
+  .timeline .dot{
+    position:absolute; left:0; top:0; width:36px; height:36px; border-radius:50%;
+    background:var(--white); border:3px solid var(--line); display:grid; place-items:center;
+    font-size:1rem;
+  }
+  .timeline li.done .dot{background:var(--main); border-color:var(--main); color:#fff}
+  .timeline li.now .dot{border-color:var(--accent); background:var(--accent-soft); box-shadow:0 0 0 5px rgba(242,159,76,.2)}
+  .timeline .when{font-size:.82rem; color:var(--sub)}
+  .timeline .what{font-weight:700}
+  .tag{display:inline-block; font-size:.72rem; padding:1px 8px; border-radius:999px; margin-left:6px; vertical-align:middle}
+  .tag.done{background:var(--main-soft); color:var(--main-dark)}
+  .tag.now{background:var(--accent); color:#3b2300}
+  .tag.next{background:#eef1f1; color:var(--sub)}
+
+  /* 基本情報 */
+  dl.info{display:grid; grid-template-columns:auto 1fr; gap:0; margin:0}
+  dl.info dt, dl.info dd{padding:12px 0; border-bottom:1px dashed var(--line); margin:0}
+  dl.info dt{color:var(--sub); font-size:.9rem; padding-right:18px; white-space:nowrap}
+  dl.info dd{font-weight:600}
+  dl.info dd small{display:block; font-weight:400; color:var(--sub); font-size:.82rem}
+  dl.info div:last-child dt, dl.info div:last-child dd{border-bottom:none}
+  .info-row{display:contents}
+  .tel{
+    display:inline-flex; align-items:center; gap:8px; margin-top:6px;
+    background:var(--main); color:#fff !important; text-decoration:none;
+    padding:10px 18px; border-radius:999px; font-weight:700;
+  }
+  .map{
+    margin-top:14px; border-radius:12px; overflow:hidden; border:1px solid var(--line);
+    background:#e9f1f0;
+  }
+  .map svg{display:block; width:100%; height:auto}
+  .map-caption{font-size:.8rem; color:var(--sub); padding:8px 12px; background:#fff}
+
+  /* 予約の流れ（図解） */
+  .flow{display:grid; grid-template-columns:1fr; gap:12px}
+  .step{
+    display:flex; gap:14px; align-items:center; background:var(--white);
+    border-radius:var(--radius); padding:16px 18px; border:1px solid var(--line);
+  }
+  .step .num{
+    flex:none; width:44px; height:44px; border-radius:14px; background:var(--main-soft);
+    color:var(--main-dark); display:grid; place-items:center; font-weight:800; font-size:1.1rem;
+  }
+  .step h3{margin:0; font-size:1.02rem; color:var(--main-dark)}
+  .step p{margin:2px 0 0; font-size:.9rem; color:var(--sub)}
+  .arrow{ text-align:center; color:var(--accent); font-size:1.2rem; line-height:1; margin:-2px 0}
+
+  /* 診療科・特徴アイコン */
+  .icons{display:grid; grid-template-columns:repeat(2,1fr); gap:12px}
+  .icon-card{background:var(--white); border-radius:var(--radius); padding:18px 12px; text-align:center; border:1px solid var(--line)}
+  .icon-card svg{width:52px; height:52px; margin-bottom:6px}
+  .icon-card b{display:block; font-size:.95rem; color:var(--main-dark)}
+  .icon-card span{font-size:.78rem; color:var(--sub)}
+
+  /* FAQ */
+  details{background:var(--white); border:1px solid var(--line); border-radius:12px; padding:0; margin-bottom:10px}
+  details summary{
+    cursor:pointer; list-style:none; padding:14px 46px 14px 18px; position:relative; font-weight:700;
+  }
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{
+    content:"+"; position:absolute; right:18px; top:50%; transform:translateY(-50%);
+    width:24px; height:24px; border-radius:50%; background:var(--main-soft); color:var(--main-dark);
+    display:grid; place-items:center; font-weight:800;
+  }
+  details[open] summary::after{content:"−"}
+  details p{margin:0; padding:0 18px 16px; color:var(--sub); font-size:.95rem}
+  .q{color:var(--main); font-weight:800; margin-right:6px}
+
+  /* 更新履歴 */
+  .log{width:100%; border-collapse:collapse; font-size:.92rem}
+  .log td{padding:10px 6px; border-bottom:1px solid var(--line); vertical-align:top}
+  .log td:first-child{white-space:nowrap; color:var(--sub); width:7.5em}
+
+  /* 閉鎖の案内 */
+  .closing{
+    background:linear-gradient(135deg,#fff,var(--main-soft)); border:1px dashed var(--main);
+    text-align:center; padding:22px 18px; border-radius:var(--radius);
+  }
+  .closing b{color:var(--main-dark); font-size:1.05rem}
+
+  footer{
+    text-align:center; font-size:.8rem; color:var(--sub); padding:24px 0 40px; border-top:1px solid var(--line); margin-top:30px
+  }
+  footer p{margin:4px 0}
+
+  @media (min-width:640px){
+    header h1{font-size:2.3rem}
+    .hero-grid{grid-template-columns:1.2fr 1fr}
+    .flow{grid-template-columns:1fr 36px 1fr 36px 1fr; align-items:stretch}
+    .flow .arrow{display:grid; place-items:center; margin:0}
+    .flow .step{flex-direction:column; text-align:center; justify-content:flex-start}
+    .icons{grid-template-columns:repeat(2,1fr)}
+  }
+  @media print{
+    header::after{display:none}
+    details{break-inside:avoid}
+    a{color:inherit; text-decoration:none}
+  }
+</style>
 </head>
 <body>
 
-<header class="site-header">
+<!-- ============================================================
+  【更新方法】
+  このページの内容は下の CLINIC と NEWS の中身だけ書き換えれば反映されます。
+  - 文字の部分は「"..."」の中を書き換える（" や \ は書かない）
+  - 日付は「2027年3月1日」のように「年・月・日」で書く
+  - 「（住所を記載）」などの（ ）内は確定したら差し替える
+  - 更新履歴 NEWS は、新しい項目を配列の先頭に追加する
+  - 開院後は「閉鎖の案内」のURL（OPEN_SITE）を正式サイトに設定してから閉鎖する
+============================================================ -->
+
+<header>
   <div class="wrap">
-    <p class="brand-en">Anchor Clinic</p>
-    <p class="brand-ja">アンカークリニック</p>
-    <span class="status-badge" data-field="status">開業準備中</span>
+    <div class="brand">Anchor Clinic</div>
+    <h1>開業準備のお知らせ</h1>
+    <span class="badge" data-f="status">開業準備中</span>
+    <p class="lead">
+      いつもご利用いただきありがとうございます。<br>
+      院長の○○が、<span data-f="openDateShort">2027年3月</span>に
+      <span data-f="area">沖縄県北谷町</span>にて開院いたします。
+    </p>
+    <div class="updated">最終更新：<span data-f="lastUpdated">2026年12月1日</span></div>
   </div>
 </header>
 
-<figure class="hero">
-  <img src="images/exterior-reception.jpg" alt="アンカークリニックのイメージ図（外観と受付）">
-  <figcaption>イメージ図です。実際の外観・内装とは異なる場合があります。</figcaption>
-</figure>
-
 <main class="wrap">
 
-  <section>
-    <h2>開業のご案内</h2>
-    <p>アンカークリニックは、2027年3月1日に開業を予定しています。開業に向けて準備を進めております。</p>
-    <dl class="info">
-      <dt>開業予定日</dt>
-      <dd data-field="openingDate">2027年3月1日</dd>
-      <dt>診療内容</dt>
-      <dd data-field="departments">心療内科</dd>
-      <dt>診療時間</dt>
-      <dd data-field="hours">準備中</dd>
-    </dl>
+  <!-- 開院日・お知らせ -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="big-date">
+        <div class="calendar" aria-hidden="true">
+          <div class="m" data-f="calMonth">3月</div>
+          <div class="d" data-f="calDay">1</div>
+        </div>
+        <div>
+          <div class="label">開院予定日</div>
+          <div class="value" data-f="openDate">2027年3月1日（予定）</div>
+          <div class="label" style="margin-top:4px">※ 準備状況により変更になる場合があります</div>
+        </div>
+      </div>
+      <div class="notice">
+        <div class="ic" aria-hidden="true">!</div>
+        <p><strong>開院までの間、診療は行っておりません。</strong><br>
+        開院までは、これまで通りかかりつけの医療機関をご利用ください。</p>
+      </div>
+    </div>
   </section>
 
+  <!-- 院の外観・受付イメージ -->
   <section>
-    <h2>所在地</h2>
-    <dl class="info">
-      <dt>住所</dt>
-      <dd data-field="address">沖縄県北谷町伊平2-1-10（すこやかの森 ヴィラ北谷 1階）</dd>
-    </dl>
+    <figure style="margin:0">
+      <img src="exterior-reception_blur.jpg" alt="院の外観と待合室・受付のイメージ写真"
+        style="display:block; width:100%; height:auto; border-radius:var(--radius); box-shadow:0 2px 10px rgba(15,110,110,.12)">
+      <figcaption style="font-size:.8rem; color:var(--sub); margin-top:8px">
+        イメージ写真です。開院時の外観・内装は実際と異なる場合があります。
+      </figcaption>
+    </figure>
   </section>
 
+  <!-- 紹介動画（約10秒） -->
   <section>
-    <h2>連絡先</h2>
-    <dl class="info">
-      <dt>電話番号</dt>
-      <dd data-field="phone">準備中</dd>
-      <dt>FAX番号</dt>
-      <dd data-field="fax">準備中</dd>
-      <dt>ホームページ</dt>
-      <dd data-field="website">準備中</dd>
-    </dl>
+    <h2>クリニック紹介動画</h2>
+    <figure style="margin:0">
+      <video controls playsinline preload="metadata"
+        poster="exterior-reception_blur.jpg"
+        style="display:block; width:100%; height:auto; border-radius:var(--radius); background:#000; box-shadow:0 2px 10px rgba(15,110,110,.12)"
+        aria-label="クリニック紹介動画（約10秒）">
+        <source src="クリニック紹介動画（サンプル）.mp4" type="video/mp4">
+        お使いのブラウザでは動画を再生できません。外観の写真をご覧ください。
+      </video>
+      <figcaption style="font-size:.8rem; color:var(--sub); margin-top:8px">
+        再生ボタンを押すと音声付きで再生されます。イメージ動画です。
+      </figcaption>
+    </figure>
   </section>
 
+  <!-- 進捗 -->
   <section>
-    <h2>お知らせ</h2>
-    <ul class="updates">
-      <li>
-        <time datetime="2026-11-30">2026年11月30日</time>
-        開業準備ページを公開しました。
-      </li>
-    </ul>
+    <h2>開院までの流れ</h2>
+    <div class="card">
+      <ol class="timeline" id="timeline"></ol>
+    </div>
   </section>
 
-  <p class="notice">現在、診療の予約・受付は行っておりません。</p>
+  <!-- 基本情報 -->
+  <section>
+    <h2>クリニックの基本情報</h2>
+    <div class="card">
+      <dl class="info">
+        <div class="info-row"><dt>院　名</dt><dd data-f="name">Anchor Clinic</dd></div>
+        <div class="info-row"><dt>院　長</dt><dd data-f="doctor">○○ ○○</dd></div>
+        <div class="info-row"><dt>診療科目</dt><dd data-f="specialty">心療内科</dd></div>
+        <div class="info-row"><dt>住　所</dt><dd><span data-f="address">沖縄県北谷町伊平2-1-10（すこやかの森 ヴィラ北谷 1階）</span></dd></div>
+        <div class="info-row"><dt>交　通</dt><dd><span data-f="access">準備中</span></dd></div>
+        <div class="info-row"><dt>電話番号</dt><dd>
+          <span data-f="phone">準備中</span>
+          <small data-f="phoneNote">現在、電話での受付は行っておりません</small>
+        </dd></div>
+        <div class="info-row"><dt>診療時間</dt><dd><span data-f="hours">開院後にお知らせします</span></dd></div>
+        <div class="info-row"><dt>休診日</dt><dd><span data-f="closed">開院後にお知らせします</span></dd></div>
+      </dl>
+
+      <div class="map" aria-label="地図イメージ">
+        <svg viewBox="0 0 640 260" role="img" aria-label="周辺の地図イメージ">
+          <rect width="640" height="260" fill="#e9f1f0"/>
+          <path d="M0 120 Q160 90 320 130 T640 110" stroke="#fff" stroke-width="18" fill="none"/>
+          <path d="M120 0 L180 260" stroke="#fff" stroke-width="14" fill="none"/>
+          <path d="M420 0 L380 260" stroke="#fff" stroke-width="10" fill="none"/>
+          <rect x="30" y="180" width="70" height="46" rx="6" fill="#cfe3e1"/>
+          <rect x="470" y="30" width="90" height="60" rx="6" fill="#cfe3e1"/>
+          <path d="M0 210 L640 200" stroke="#d6e7ea" stroke-width="8"/>
+          <text x="500" y="250" font-size="16" fill="#5b6b6b" font-family="sans-serif">公園</text>
+          <text x="150" y="40" font-size="14" fill="#5b6b6b" text-anchor="middle" font-family="sans-serif">沖縄県北谷町</text>
+          <!-- 医院（ピン） -->
+          <path d="M360 118 C340 118 326 132 326 150 C326 172 360 200 360 200 C360 200 394 172 394 150 C394 132 380 118 360 118Z" fill="#f29f4c"/>
+          <circle cx="360" cy="150" r="10" fill="#fff"/>
+          <rect x="356" y="144" width="8" height="12" fill="#f29f4c"/>
+          <rect x="354" y="146" width="12" height="4" fill="#f29f4c"/>
+          <text x="360" y="232" font-size="15" fill="#0a4f4f" text-anchor="middle" font-family="sans-serif" font-weight="700">Anchor Clinic（予定地）</text>
+        </svg>
+        <div class="map-caption">※ 地図はイメージです。正確な場所は住所でご確認ください。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 特徴 -->
+  <section>
+    <h2>こんな方を、お待ちしています</h2>
+    <div class="icons">
+      <div class="icon-card">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#e3f2f1"/><path d="M32 46 C18 36 14 28 14 22 A9 9 0 0 1 32 18 A9 9 0 0 1 50 22 C50 28 46 36 32 46Z" fill="#0f6e6e"/></svg>
+        <b>こころの不調</b><span>気分の落ち込み・不安・不眠などの相談</span>
+      </div>
+      <div class="icon-card">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#fff3e6"/><path d="M32 14 L36 26 L48 26 L38 34 L42 46 L32 38 L22 46 L26 34 L16 26 L28 26Z" fill="#f29f4c"/></svg>
+        <b>安心して</b><span>話しやすい雰囲気を大切に</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 予約の流れ -->
+  <section>
+    <h2>開院後の受診の流れ（予定）</h2>
+    <div class="flow">
+      <div class="step">
+        <div class="num">1</div>
+        <div><h3>予約</h3><p>準備中です（現在、受付は行っておりません）</p></div>
+      </div>
+      <div class="arrow" aria-hidden="true">▶</div>
+      <div class="step">
+        <div class="num">2</div>
+        <div><h3>問診票の記入</h3><p>待ち時間の短縮にご協力ください</p></div>
+      </div>
+      <div class="arrow" aria-hidden="true">▶</div>
+      <div class="step">
+        <div class="num">3</div>
+        <div><h3>診察・お会計</h3><p>お薬の説明もていねいに行います</p></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <div style="font-weight:700; color:var(--main-dark); margin-bottom:6px">予約・受付について</div>
+      <p style="margin:0; color:var(--sub); font-size:.95rem">
+        <span data-f="reservation">予約方法は準備中です。現在、予約・受付は行っておりません。開院が近づいたらこのページでお知らせします。</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <h2>よくあるご質問</h2>
+    <details open>
+      <summary><span class="q">Q</span>開院はいつですか？</summary>
+      <p>開院予定日は<span data-f="openDateShort2">2027年3月</span>です。準備状況により変わる場合があり、決まり次第このページを更新します。</p>
+    </details>
+    <details>
+      <summary><span class="q">Q</span>今、受診できますか？</summary>
+      <p>開院までの間は診療を行っておりません。普段の体調不良などは、これまでのかかりつけ医療機関、または最寄りの医療機関にご相談ください。</p>
+    </details>
+    <details>
+      <summary><span class="q">Q</span>これまでの診療記録はどうなりますか？</summary>
+      <p>以前の医療機関でのカルテ等の扱いは、ご希望に応じて対応いたします。詳しくは開院後に窓口でご案内します。</p>
+    </details>
+    <details>
+      <summary><span class="q">Q</span>駐車場はありますか？</summary>
+      <p><span data-f="parking">駐車場については準備中です。</span></p>
+    </details>
+  </section>
+
+  <!-- 更新履歴 -->
+  <section>
+    <h2>更新履歴</h2>
+    <div class="card">
+      <table class="log" id="newsLog"></table>
+    </div>
+  </section>
+
+  <!-- 閉鎖の案内 -->
+  <section>
+    <div class="closing">
+      <b>開院後、このページは閉鎖します。</b>
+      <p style="margin:8px 0 0; font-size:.92rem; color:var(--sub)">
+        開院後の最新情報は、正式なホームページをご覧ください。<br>
+        <a href="https://example.com/official" id="openSite" style="color:var(--main-dark); font-weight:700">正式サイトはこちら</a>
+      </p>
+    </div>
+  </section>
 
 </main>
 
-<footer class="site-footer">
+<footer>
   <div class="wrap">
-    <p>最終更新：<span data-field="lastUpdated">2026年11月30日</span></p>
-    <p>&copy; Anchor Clinic</p>
+    <p>© Anchor Clinic</p>
+    <p>掲載情報は予告なく変更されることがあります。最終更新日をご確認ください。</p>
   </div>
 </footer>
 
 <script>
-  // 基本情報は info.json の値で表示を差し替えます（更新は info.json のみ）。
-  // 読み込みに失敗した場合は、HTML内の初期値がそのまま表示されます。
-  fetch('info.json', { cache: 'no-cache' })
-    .then(function (res) { return res.json(); })
-    .then(function (info) {
-      var map = {
-        status: info.status,
-        openingDate: info.openingDate,
-        departments: (info.departments || []).join('・'),
-        hours: info.hours,
-        address: info.address,
-        phone: info.phone,
-        fax: info.fax,
-        website: info.website,
-        lastUpdated: info.lastUpdated
-      };
-      Object.keys(map).forEach(function (key) {
-        var el = document.querySelector('[data-field="' + key + '"]');
-        if (el && map[key]) { el.textContent = map[key]; }
-      });
-    })
-    .catch(function () { /* 初期値のまま表示 */ });
+/* ===== ここだけ書き換えてください ===== */
+const CLINIC = {
+  name: "Anchor Clinic",
+  doctor: "○○ ○○",
+  specialty: "心療内科",
+  status: "開業準備中",                 // 例：開業準備中 / 近日開院 / 開院しました
+  openDate: "2027年3月1日（予定）",
+  openDateShort: "2027年3月",
+  calMonth: "3月",
+  calDay: "1",
+  area: "沖縄県北谷町",
+  lastUpdated: "2026年12月1日",
+  address: "沖縄県北谷町伊平2-1-10（すこやかの森 ヴィラ北谷 1階）",
+  access: "準備中",
+  phone: "準備中",
+  phoneNote: "現在、電話での受付は行っておりません",
+  hours: "開院後にお知らせします",
+  closed: "開院後にお知らせします",
+  reservation: "予約方法は準備中です。現在、予約・受付は行っておりません。開院が近づいたらこのページでお知らせします。",
+  parking: "駐車場については準備中です。",
+  openSite: "https://example.com/official"
+};
+
+// 進捗：done（完了）/ now（今ここ）/ next（これから）
+const PROGRESS = [
+  { when: "決定済み",       what: "開業場所の決定", state: "done" },
+  { when: "2027年 3月1日", what: "開院（予定）", state: "next" }
+];
+const TAG = { done: ["完了","done"], now: ["進行中","now"], next: ["これから","next"] };
+
+// 更新履歴：新しいものを先頭に追加
+const NEWS = [
+  { date: "2026年12月1日", text: "ページを公開しました。" }
+];
+/* ===================================== */
+
+// 表示への反映（ここから下は触らなくてOK）
+document.querySelectorAll("[data-f]").forEach(el => {
+  const key = el.dataset.f;
+  if (key in CLINIC) el.textContent = CLINIC[key];
+});
+document.getElementById("openSite").href = CLINIC.openSite;
+document.querySelector('[data-f="openDateShort2"]').textContent = CLINIC.openDateShort;
+document.title = CLINIC.name + " 開業準備のお知らせ";
+
+document.getElementById("timeline").innerHTML = PROGRESS.map(p => `
+  <li class="${p.state}">
+    <span class="dot">${p.state === "done" ? "✓" : p.state === "now" ? "●" : "○"}</span>
+    <div class="when">${p.when}</div>
+    <div class="what">${p.what}<span class="tag ${TAG[p.state][1]}">${TAG[p.state][0]}</span></div>
+  </li>`).join("");
+
+document.getElementById("newsLog").innerHTML = NEWS.map(n => `
+  <tr><td>${n.date}</td><td>${n.text}</td></tr>`).join("");
 </script>
 
 </body>
