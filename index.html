@@ -153,7 +153,7 @@
   - 文字の部分は「"..."」の中を書き換える（" や \ は書かない）
   - 日付は「2027年3月1日」のように「年・月・日」で書く
   - 「（住所を記載）」などの（ ）内は確定したら差し替える
-  - 更新履歴 NEWS は、新しい項目を配列の先頭に追加する
+  - 更新履歴 NEWS は、更新日（日付のみ）を配列の先頭に追加する
   - 開院後は「閉鎖の案内」のURL（OPEN_SITE）を正式サイトに設定してから閉鎖する
 ============================================================ -->
 
@@ -348,11 +348,8 @@ const CLINIC = {
   openSite: "https://example.com/official"
 };
 
-// 更新履歴：新しいものを先頭に追加
-const NEWS = [
-  { date: "2026年12月2日", text: "院長名、駐車場、地図などの掲載内容を更新しました。" },
-  { date: "2026年12月1日", text: "ページを公開しました。" }
-];
+// 更新履歴（更新日のみ）：新しい日付を先頭に追加
+const NEWS = ["2026年12月2日", "2026年12月1日"];
 /* ===================================== */
 
 // 表示への反映（ここから下は触らなくてOK）
@@ -375,8 +372,8 @@ if (introVideo && "IntersectionObserver" in window) {
   }, { threshold: 0.5 }).observe(introVideo);
 }
 
-document.getElementById("newsLog").innerHTML = NEWS.map(n => `
-  <tr><td>${n.date}</td><td>${n.text}</td></tr>`).join("");
+document.getElementById("newsLog").innerHTML = NEWS.map(d => `
+  <tr><td>${d}</td></tr>`).join("");
 </script>
 
 </body>
