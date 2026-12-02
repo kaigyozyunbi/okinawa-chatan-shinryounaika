@@ -3,10 +3,12 @@
   "status": "開業準備中",
   "openingDate": "2027年3月1日",
   "address": "沖縄県北谷町伊平2-1-10（すこやかの森 ヴィラ北谷 1階）",
+  "director": "富盛宏",
   "departments": ["心療内科"],
   "hours": "準備中",
   "phone": "準備中",
   "fax": "準備中",
   "website": "準備中",
-  "lastUpdated": "2026年11月30日"
+  "lastUpdated": "2026年12月2日",
+  "parking": "約10台"
 }
