@@ -116,9 +116,7 @@
   .q{color:var(--main); font-weight:800; margin-right:6px}
 
   /* 更新履歴 */
-  .log{width:100%; border-collapse:collapse; font-size:.92rem}
-  .log td{padding:10px 6px; border-bottom:1px solid var(--line); vertical-align:top}
-  .log td:first-child{white-space:nowrap; color:var(--sub); width:7.5em}
+  .log-latest{text-align:center; font-weight:700; color:var(--main-dark); font-size:1.05rem; padding:4px 0}
 
   /* 閉鎖の案内 */
   .closing{
@@ -153,7 +151,7 @@
   - 文字の部分は「"..."」の中を書き換える（" や \ は書かない）
   - 日付は「2027年3月1日」のように「年・月・日」で書く
   - 「（住所を記載）」などの（ ）内は確定したら差し替える
-  - 更新履歴 NEWS は、更新日（日付のみ）を配列の先頭に追加する
+  - 更新履歴 NEWS は、最新の更新日だけを書く（更新のたびに書き換える）
   - 開院後は「閉鎖の案内」のURL（OPEN_SITE）を正式サイトに設定してから閉鎖する
 ============================================================ -->
 
@@ -300,7 +298,7 @@
   <section>
     <h2>更新履歴</h2>
     <div class="card">
-      <table class="log" id="newsLog"></table>
+      <div class="log-latest" id="newsLog"></div>
     </div>
   </section>
 
@@ -348,8 +346,8 @@ const CLINIC = {
   openSite: "https://example.com/official"
 };
 
-// 更新履歴（更新日のみ）：新しい日付を先頭に追加
-const NEWS = ["2026年12月2日", "2026年12月1日"];
+// 更新履歴（直近の更新日のみ表示）
+const NEWS = "2026年12月2日";
 /* ===================================== */
 
 // 表示への反映（ここから下は触らなくてOK）
@@ -372,8 +370,7 @@ if (introVideo && "IntersectionObserver" in window) {
   }, { threshold: 0.5 }).observe(introVideo);
 }
 
-document.getElementById("newsLog").innerHTML = NEWS.map(d => `
-  <tr><td>${d}</td></tr>`).join("");
+document.getElementById("newsLog").textContent = NEWS;
 </script>
 
 </body>
