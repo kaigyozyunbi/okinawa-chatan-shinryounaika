@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Anchor Clinic 開業準備のお知らせ</title>
+<title>Anchor Clinic（アンカークリニック） 開業準備のお知らせ</title>
 <style>
   :root{
     --main:#0f6e6e; --main-dark:#0a4f4f; --main-soft:#e3f2f1;
@@ -65,37 +65,6 @@
   .big-date .label{font-size:.85rem; color:var(--sub)}
   .big-date .value{font-size:1.08rem; font-weight:700; color:var(--main-dark); line-height:1.5}
 
-  .notice{
-    background:var(--accent-soft); border:1px solid #f8d2a6; border-radius:var(--radius);
-    padding:16px 18px; display:flex; gap:12px; align-items:flex-start;
-  }
-  .notice .ic{flex:none; width:30px; height:30px; border-radius:50%; background:var(--accent); color:#fff; display:grid; place-items:center; font-weight:800}
-  .notice p{margin:0}
-  .notice strong{color:#8a4b00}
-
-  /* タイムライン */
-  .timeline{list-style:none; margin:0; padding:0; position:relative}
-  .timeline::before{
-    content:""; position:absolute; left:17px; top:12px; bottom:12px; width:3px;
-    background:linear-gradient(var(--main),var(--line));
-    border-radius:2px;
-  }
-  .timeline li{position:relative; padding:0 0 18px 56px}
-  .timeline li:last-child{padding-bottom:0}
-  .timeline .dot{
-    position:absolute; left:0; top:0; width:36px; height:36px; border-radius:50%;
-    background:var(--white); border:3px solid var(--line); display:grid; place-items:center;
-    font-size:1rem;
-  }
-  .timeline li.done .dot{background:var(--main); border-color:var(--main); color:#fff}
-  .timeline li.now .dot{border-color:var(--accent); background:var(--accent-soft); box-shadow:0 0 0 5px rgba(242,159,76,.2)}
-  .timeline .when{font-size:.82rem; color:var(--sub)}
-  .timeline .what{font-weight:700}
-  .tag{display:inline-block; font-size:.72rem; padding:1px 8px; border-radius:999px; margin-left:6px; vertical-align:middle}
-  .tag.done{background:var(--main-soft); color:var(--main-dark)}
-  .tag.now{background:var(--accent); color:#3b2300}
-  .tag.next{background:#eef1f1; color:var(--sub)}
-
   /* 基本情報 */
   dl.info{display:grid; grid-template-columns:auto 1fr; gap:0; margin:0}
   dl.info dt, dl.info dd{padding:12px 0; border-bottom:1px dashed var(--line); margin:0}
@@ -113,8 +82,9 @@
     margin-top:14px; border-radius:12px; overflow:hidden; border:1px solid var(--line);
     background:#e9f1f0;
   }
-  .map svg{display:block; width:100%; height:auto}
+  .map iframe{display:block; width:100%; height:320px; border:0}
   .map-caption{font-size:.8rem; color:var(--sub); padding:8px 12px; background:#fff}
+  .map-caption a{color:var(--main-dark); font-weight:700}
 
   /* 予約の流れ（図解） */
   .flow{display:grid; grid-template-columns:1fr; gap:12px}
@@ -129,13 +99,6 @@
   .step h3{margin:0; font-size:1.02rem; color:var(--main-dark)}
   .step p{margin:2px 0 0; font-size:.9rem; color:var(--sub)}
   .arrow{ text-align:center; color:var(--accent); font-size:1.2rem; line-height:1; margin:-2px 0}
-
-  /* 診療科・特徴アイコン */
-  .icons{display:grid; grid-template-columns:repeat(2,1fr); gap:12px}
-  .icon-card{background:var(--white); border-radius:var(--radius); padding:18px 12px; text-align:center; border:1px solid var(--line)}
-  .icon-card svg{width:52px; height:52px; margin-bottom:6px}
-  .icon-card b{display:block; font-size:.95rem; color:var(--main-dark)}
-  .icon-card span{font-size:.78rem; color:var(--sub)}
 
   /* FAQ */
   details{background:var(--white); border:1px solid var(--line); border-radius:12px; padding:0; margin-bottom:10px}
@@ -171,11 +134,9 @@
 
   @media (min-width:640px){
     header h1{font-size:2.3rem}
-    .hero-grid{grid-template-columns:1.2fr 1fr}
     .flow{grid-template-columns:1fr 36px 1fr 36px 1fr; align-items:stretch}
     .flow .arrow{display:grid; place-items:center; margin:0}
     .flow .step{flex-direction:column; text-align:center; justify-content:flex-start}
-    .icons{grid-template-columns:repeat(2,1fr)}
   }
   @media print{
     header::after{display:none}
@@ -203,7 +164,7 @@
     <span class="badge" data-f="status">開業準備中</span>
     <p class="lead">
       いつもご利用いただきありがとうございます。<br>
-      院長の○○が、<span data-f="openDateShort">2027年3月</span>に
+      院長の富盛宏が、<span data-f="openDateShort">2027年3月</span>に
       <span data-f="area">沖縄県北谷町</span>にて開院いたします。
     </p>
     <div class="updated">最終更新：<span data-f="lastUpdated">2026年12月1日</span></div>
@@ -226,11 +187,6 @@
           <div class="label" style="margin-top:4px">※ 準備状況により変更になる場合があります</div>
         </div>
       </div>
-      <div class="notice">
-        <div class="ic" aria-hidden="true">!</div>
-        <p><strong>開院までの間、診療は行っておりません。</strong><br>
-        開院までは、これまで通りかかりつけの医療機関をご利用ください。</p>
-      </div>
     </div>
   </section>
 
@@ -249,7 +205,7 @@
   <section>
     <h2>クリニック紹介動画</h2>
     <figure style="margin:0">
-      <video controls playsinline preload="metadata"
+      <video id="introVideo" controls muted playsinline preload="metadata"
         poster="exterior-reception_blur.jpg"
         style="display:block; width:100%; height:auto; border-radius:var(--radius); background:#000; box-shadow:0 2px 10px rgba(15,110,110,.12)"
         aria-label="クリニック紹介動画（約10秒）">
@@ -257,17 +213,9 @@
         お使いのブラウザでは動画を再生できません。外観の写真をご覧ください。
       </video>
       <figcaption style="font-size:.8rem; color:var(--sub); margin-top:8px">
-        再生ボタンを押すと音声付きで再生されます。イメージ動画です。
+        画面に表示されると自動で再生されます（音声オフで始まります。音声は動画右下の音量ボタンでオンにできます）。イメージ動画です。
       </figcaption>
     </figure>
-  </section>
-
-  <!-- 進捗 -->
-  <section>
-    <h2>開院までの流れ</h2>
-    <div class="card">
-      <ol class="timeline" id="timeline"></ol>
-    </div>
   </section>
 
   <!-- 基本情報 -->
@@ -276,52 +224,25 @@
     <div class="card">
       <dl class="info">
         <div class="info-row"><dt>院　名</dt><dd data-f="name">Anchor Clinic</dd></div>
-        <div class="info-row"><dt>院　長</dt><dd data-f="doctor">○○ ○○</dd></div>
+        <div class="info-row"><dt>院　長</dt><dd data-f="doctor">富盛宏</dd></div>
         <div class="info-row"><dt>診療科目</dt><dd data-f="specialty">心療内科</dd></div>
         <div class="info-row"><dt>住　所</dt><dd><span data-f="address">沖縄県北谷町伊平2-1-10（すこやかの森 ヴィラ北谷 1階）</span></dd></div>
-        <div class="info-row"><dt>交　通</dt><dd><span data-f="access">準備中</span></dd></div>
         <div class="info-row"><dt>電話番号</dt><dd>
           <span data-f="phone">準備中</span>
           <small data-f="phoneNote">現在、電話での受付は行っておりません</small>
         </dd></div>
         <div class="info-row"><dt>診療時間</dt><dd><span data-f="hours">開院後にお知らせします</span></dd></div>
         <div class="info-row"><dt>休診日</dt><dd><span data-f="closed">開院後にお知らせします</span></dd></div>
+        <div class="info-row"><dt>駐車場</dt><dd><span data-f="parkingShort">約10台</span></dd></div>
       </dl>
 
-      <div class="map" aria-label="地図イメージ">
-        <svg viewBox="0 0 640 260" role="img" aria-label="周辺の地図イメージ">
-          <rect width="640" height="260" fill="#e9f1f0"/>
-          <path d="M0 120 Q160 90 320 130 T640 110" stroke="#fff" stroke-width="18" fill="none"/>
-          <path d="M120 0 L180 260" stroke="#fff" stroke-width="14" fill="none"/>
-          <path d="M420 0 L380 260" stroke="#fff" stroke-width="10" fill="none"/>
-          <rect x="30" y="180" width="70" height="46" rx="6" fill="#cfe3e1"/>
-          <rect x="470" y="30" width="90" height="60" rx="6" fill="#cfe3e1"/>
-          <path d="M0 210 L640 200" stroke="#d6e7ea" stroke-width="8"/>
-          <text x="500" y="250" font-size="16" fill="#5b6b6b" font-family="sans-serif">公園</text>
-          <text x="150" y="40" font-size="14" fill="#5b6b6b" text-anchor="middle" font-family="sans-serif">沖縄県北谷町</text>
-          <!-- 医院（ピン） -->
-          <path d="M360 118 C340 118 326 132 326 150 C326 172 360 200 360 200 C360 200 394 172 394 150 C394 132 380 118 360 118Z" fill="#f29f4c"/>
-          <circle cx="360" cy="150" r="10" fill="#fff"/>
-          <rect x="356" y="144" width="8" height="12" fill="#f29f4c"/>
-          <rect x="354" y="146" width="12" height="4" fill="#f29f4c"/>
-          <text x="360" y="232" font-size="15" fill="#0a4f4f" text-anchor="middle" font-family="sans-serif" font-weight="700">Anchor Clinic（予定地）</text>
-        </svg>
-        <div class="map-caption">※ 地図はイメージです。正確な場所は住所でご確認ください。</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 特徴 -->
-  <section>
-    <h2>こんな方を、お待ちしています</h2>
-    <div class="icons">
-      <div class="icon-card">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#e3f2f1"/><path d="M32 46 C18 36 14 28 14 22 A9 9 0 0 1 32 18 A9 9 0 0 1 50 22 C50 28 46 36 32 46Z" fill="#0f6e6e"/></svg>
-        <b>こころの不調</b><span>気分の落ち込み・不安・不眠などの相談</span>
-      </div>
-      <div class="icon-card">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#fff3e6"/><path d="M32 14 L36 26 L48 26 L38 34 L42 46 L32 38 L22 46 L26 34 L16 26 L28 26Z" fill="#f29f4c"/></svg>
-        <b>安心して</b><span>話しやすい雰囲気を大切に</span>
+      <div class="map">
+        <iframe title="Anchor Clinic（アンカークリニック）の所在地（Googleマップ）"
+          src="https://www.google.com/maps?q=%E6%B2%96%E7%B8%84%E7%9C%8C%E5%8C%97%E8%B0%B7%E7%94%BA%E4%BC%8A%E5%B9%B32-1-10%20%E3%81%99%E3%81%93%E3%82%84%E3%81%8B%E3%81%AE%E6%A3%AE%20%E3%83%B4%E3%82%A3%E3%83%A9%E5%8C%97%E8%B0%B7&amp;hl=ja&amp;output=embed"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <div class="map-caption">
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B2%96%E7%B8%84%E7%9C%8C%E5%8C%97%E8%B0%B7%E7%94%BA%E4%BC%8A%E5%B9%B32-1-10%20%E3%81%99%E3%81%93%E3%82%84%E3%81%8B%E3%81%AE%E6%A3%AE%20%E3%83%B4%E3%82%A3%E3%83%A9%E5%8C%97%E8%B0%B7" target="_blank" rel="noopener">Googleマップで開く</a>
+        </div>
       </div>
     </div>
   </section>
@@ -371,7 +292,7 @@
     </details>
     <details>
       <summary><span class="q">Q</span>駐車場はありますか？</summary>
-      <p><span data-f="parking">駐車場については準備中です。</span></p>
+      <p><span data-f="parking">約10台分の駐車場があります。</span></p>
     </details>
   </section>
 
@@ -406,8 +327,8 @@
 <script>
 /* ===== ここだけ書き換えてください ===== */
 const CLINIC = {
-  name: "Anchor Clinic",
-  doctor: "○○ ○○",
+  name: "Anchor Clinic（アンカークリニック）",
+  doctor: "富盛宏",
   specialty: "心療内科",
   status: "開業準備中",                 // 例：開業準備中 / 近日開院 / 開院しました
   openDate: "2027年3月1日（予定）",
@@ -415,27 +336,21 @@ const CLINIC = {
   calMonth: "3月",
   calDay: "1",
   area: "沖縄県北谷町",
-  lastUpdated: "2026年12月1日",
+  lastUpdated: "2026年12月2日",
   address: "沖縄県北谷町伊平2-1-10（すこやかの森 ヴィラ北谷 1階）",
-  access: "準備中",
   phone: "準備中",
   phoneNote: "現在、電話での受付は行っておりません",
   hours: "開院後にお知らせします",
   closed: "開院後にお知らせします",
   reservation: "予約方法は準備中です。現在、予約・受付は行っておりません。開院が近づいたらこのページでお知らせします。",
-  parking: "駐車場については準備中です。",
+  parking: "約10台分の駐車場があります。",
+  parkingShort: "約10台",
   openSite: "https://example.com/official"
 };
 
-// 進捗：done（完了）/ now（今ここ）/ next（これから）
-const PROGRESS = [
-  { when: "決定済み",       what: "開業場所の決定", state: "done" },
-  { when: "2027年 3月1日", what: "開院（予定）", state: "next" }
-];
-const TAG = { done: ["完了","done"], now: ["進行中","now"], next: ["これから","next"] };
-
 // 更新履歴：新しいものを先頭に追加
 const NEWS = [
+  { date: "2026年12月2日", text: "院長名、駐車場、地図などの掲載内容を更新しました。" },
   { date: "2026年12月1日", text: "ページを公開しました。" }
 ];
 /* ===================================== */
@@ -449,12 +364,16 @@ document.getElementById("openSite").href = CLINIC.openSite;
 document.querySelector('[data-f="openDateShort2"]').textContent = CLINIC.openDateShort;
 document.title = CLINIC.name + " 開業準備のお知らせ";
 
-document.getElementById("timeline").innerHTML = PROGRESS.map(p => `
-  <li class="${p.state}">
-    <span class="dot">${p.state === "done" ? "✓" : p.state === "now" ? "●" : "○"}</span>
-    <div class="when">${p.when}</div>
-    <div class="what">${p.what}<span class="tag ${TAG[p.state][1]}">${TAG[p.state][0]}</span></div>
-  </li>`).join("");
+// 紹介動画：画面内に入ったら自動再生（ブラウザの仕様上、音声オフ）、外れたら一時停止
+const introVideo = document.getElementById("introVideo");
+if (introVideo && "IntersectionObserver" in window) {
+  new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { introVideo.play().catch(() => {}); }
+      else { introVideo.pause(); }
+    });
+  }, { threshold: 0.5 }).observe(introVideo);
+}
 
 document.getElementById("newsLog").innerHTML = NEWS.map(n => `
   <tr><td>${n.date}</td><td>${n.text}</td></tr>`).join("");
